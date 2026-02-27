@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women's Collection | HOROLOGE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-gold: #e5b4a2;
+            --soft-gold: #d4af37;
+            --dark: #080808;
+            --card-bg: #121212;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(0,0,0,0.95);
+            border-bottom: 1px solid #222;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            color: var(--rose-gold);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links li { margin-left: 30px; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--rose-gold); }
+
+        /* --- Collection Header --- */
+        .collection-header {
+            padding: 80px 8% 40px;
+            text-align: center;
+        }
+
+        .collection-header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #fff, var(--rose-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .divider {
+            width: 80px;
+            height: 1px;
+            background: var(--rose-gold);
+            margin: 20px auto;
+        }
+
+        /* --- Product Grid --- */
+        .container {
+            padding: 40px 8% 100px;
+        }
+
+        .watch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .watch-card {
+            background: var(--card-bg);
+            border: 1px solid #1a1a1a;
+            padding: 20px;
+            text-align: center;
+            transition: 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+        }
+
+        .watch-card:hover {
+            border-color: var(--rose-gold);
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(229, 180, 162, 0.1);
+        }
+
+        .watch-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            margin-bottom: 25px;
+            filter: saturate(0.8);
+            transition: 0.6s;
+        }
+
+        .watch-card:hover img {
+            filter: saturate(1.1);
+            transform: scale(1.05);
+        }
+
+        .watch-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .price {
+            color: var(--rose-gold);
+            font-weight: 300;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .btn-view {
+            display: inline-block;
+            background: transparent;
+            color: var(--rose-gold);
+            border: 1px solid var(--rose-gold);
+            padding: 12px 25px;
+            text-decoration: none;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: 0.4s;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        .btn-view:hover {
+            background: var(--rose-gold);
+            color: var(--dark);
+        }
+
+        .cart-btn {
+            background: var(--rose-gold);
+            color: var(--dark);
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="{% url 'home_page' %}" class="logo">HOROLOGE</a>
+        <ul class="nav-links">
+            <li><a href="{% url 'home_page' %}">Home</a></li>
+            <li><a href="{% url 'men_page' %}">Men</a></li>
+            <li><a href="{% url 'women_page' %}" style="color: var(--rose-gold);">Women</a></li>
+            <li><a href="{% url 'about_page' %}">about</a></li>
+            <li><a href="{% url 'contact_page' %}">contact</a></li>
+            <li><a href="{% url 'cart_page' %}" style="color: var(--rose-gold);">🛒 <span id="cart-count">0</span></a></li>
+        </ul>
+    </nav>
+
+    <header class="collection-header">
+        <h1>Ladies' Edit</h1>
+        <div class="divider"></div>
+        <p style="font-weight: 200; letter-spacing: 3px; color: #aaa;">GRACE, REFINED AND TIMELESS</p>
+    </header>
+
+    <div class="container">
+        <div class="watch-grid">
+            
+            <div class="watch-card">
+                <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=800&q=80" alt="Women 1">
+                <h3>Aurora Rose</h3>
+                <p class="price">$5,400</p>
+                <button class="btn-view cart-btn" onclick="addToCart('Aurora Rose', 5400)">Add to Cart</button>
+                <a href="#" class="btn-view">Discover</a>
+            </div>
+
+            <div class="watch-card">
+                <img src="https://i.pinimg.com/originals/01/c9/3b/01c93b5ba28d6067a5b35af87ecd83e6.jpg" alt="Women 2">
+                <h3>Pearl Petite</h3>
+                <p class="price">$3,900</p>
+                <button class="btn-view cart-btn" onclick="addToCart('Pearl Petite', 3900)">Add to Cart</button>
+                <a href="#" class="btn-view">Discover</a>
+            </div>
+
+            <div class="watch-card">
+                <img src="https://media.karousell.com/media/photos/products/2020/9/15/charriol_st_tropez_azure_watch_1600145120_54d59f44.jpg" alt="Women 3">
+                <h3>Azure Diamond</h3>
+                <p class="price">$18,200</p>
+                <button class="btn-view cart-btn" onclick="addToCart('Azure Diamond', 18200)">Add to Cart</button>
+                <a href="#" class="btn-view">Discover</a>
+            </div>
+
+            <div class="watch-card">
+                <img src="https://watchwisehub.com/wp-content/uploads/2025/04/womens-gold-luxury-watch.jpg" alt="Women 4">
+                <h3>Celestial Gold</h3>
+                <p class="price">$12,000</p>
+                <button class="btn-view cart-btn" onclick="addToCart('Celestial Gold', 12000)">Add to Cart</button>
+                <a href="#" class="btn-view">Discover</a>
+            </div>
+
+            <div class="watch-card">
+                <img src="https://img.freepik.com/premium-photo/studio-photography-picture-gold-classic-womens-watch-with-small-diamonds-wrist-soft-softb_91924-1122.jpg" alt="Women 5">
+                <h3>Ivory Classic</h3>
+                <p class="price">$2,800</p>
+                <button class="btn-view cart-btn" onclick="addToCart('Ivory Classic', 2800)">Add to Cart</button>
+                <a href="#" class="btn-view">Discover</a>
+            </div>
+
+            <div class="watch-card">
+                <img src="https://i.pinimg.com/736x/67/32/0f/67320fc4943ef4eae9a980336eaac7a6.jpg" alt="Women 6">
+                <h3>Elysian Silver</h3>
+                <p class="price">$7,500</p>
+                <button class="btn-view cart-btn" onclick="addToCart('Elysian Silver', 7500)">Add to Cart</button>
+                <a href="#" class="btn-view">Discover</a>
+            </div>
+
+            <div class="watch-card">
+                <img src="https://cdn.shopify.com/s/files/1/0278/9723/3501/files/Maurice-Lacroix-Aikon-Automatic-Black-PVD-2.jpg?v=1676579363" alt="women 7">
+                <h3>Satin Noir</h3>
+                <p class="price">$4,200</p>
+                <button class="btn-view cart-btn" onclick="addToCart('Satin Noir', 4200)">Add to Cart</button>
+                <a href="#" class="btn-view">Discover</a>
+            </div>
+
+            <div class="watch-card">
+                <img src="https://images.unsplash.com/photo-1604242692760-2f7b0c26856d?auto=format&fit=crop&w=800&q=80" alt="Women 8">
+                <h3>Quartz Blush</h3>
+                <p class="price">$1,900</p>
+                <button class="btn-view cart-btn" onclick="addToCart('Quartz Blush', 1900)">Add to Cart</button>
+                <a href="#" class="btn-view">Discover</a>
+            </div>
+
+            <div class="watch-card">
+                <img src="https://images.squarespace-cdn.com/content/v1/5cdbe18251f4d49c03e5c886/1566481697931-0UE7ND96JT3LFKQ7O4PO/ke17ZwdGBToddI8pDm48kGyn2g7gBFD1jVXy83cF4f97gQa3H78H3Y0txjaiv_0fDoOvxcdMmMKkDsyUqMSsMWxHk725yiiHCCLfrh8O1z4YTzHvnKhyp6Da-NYroOW3ZGjoBKy3azqku80C789l0nQwvinDXPV4EYh2MRzm-RSiIFnV6h1VpXifp3D7bFDgDTYNGHCuMEf37uj4QC6frg/Duchess_WG.jpg" alt="Women 9">
+                <h3>The Duchess</h3>
+                <p class="price">$25,000</p>
+                <button class="btn-view cart-btn" onclick="addToCart('The Duchess', 25000)">Add to Cart</button>
+                <a href="#" class="btn-view">Discover</a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let count = 0;
+        function addToCart(name, price) {
+            count++;
+            document.getElementById('cart-count').innerText = count;
+            alert("The Piece '" + name + "' has been added to your cart.");
+        }
+    </script>
+</body>
+</html>

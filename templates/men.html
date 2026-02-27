@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Men's Collection | HOROLOGE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c5a059;
+            --dark: #050505;
+            --card-bg: #111;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(0,0,0,0.9);
+            border-bottom: 1px solid #222;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links li { margin-left: 30px; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--gold); }
+
+        /* --- Collection Header --- */
+        .collection-header {
+            padding: 80px 8% 40px;
+            text-align: center;
+        }
+
+        .collection-header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .divider {
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+            margin: 20px auto;
+        }
+
+        /* --- Product Grid --- */
+        .container {
+            padding: 40px 8% 100px;
+        }
+
+        .watch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .watch-card {
+            background: var(--card-bg);
+            border: 1px solid #1a1a1a;
+            padding: 15px;
+            text-align: center;
+            transition: 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .watch-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .watch-card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            margin-bottom: 20px;
+            filter: brightness(0.9);
+            transition: 0.5s;
+        }
+
+        .watch-card:hover img {
+            filter: brightness(1.1);
+        }
+
+        .watch-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .price {
+            color: var(--gold);
+            font-weight: 400;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .buy-btn {
+            background: transparent;
+            color: var(--white);
+            border: 1px solid #333;
+            padding: 10px 20px;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: block;
+            width: 100%;
+            margin-bottom: 5px;
+        }
+
+        .buy-btn:hover {
+            background: var(--gold);
+            color: var(--dark);
+            border-color: var(--gold);
+        }
+
+        .cart-btn {
+            background: var(--gold);
+            color: var(--dark);
+            border-color: var(--gold);
+            font-weight: 600;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="{% url 'home_page' %}" class="logo">HOROLOGE</a>
+        <ul class="nav-links">
+            <li><a href="{% url 'home_page' %}">Home</a></li>
+            <li><a href="{% url 'men_page' %}" style="color: var(--gold);">Men</a></li>
+            <li><a href="{% url 'women_page' %}">Women</a></li>
+            <li><a href="{% url 'about_page' %}">About</a></li>
+            <li><a href="{% url 'contact_page' %}">Contact</a></li>
+            <li><a href="{% url 'cart_page' %}" style="color: var(--gold);">🛒 <span id="cart-count">0</span></a></li>
+        </ul>
+    </nav>
+
+    <header class="collection-header">
+        <h1>Gents' Collection</h1>
+        <div class="divider"></div>
+        <p style="font-weight: 200; letter-spacing: 2px; color: #888;">THE ART OF MASCULINE ELEGANCE</p>
+    </header>
+
+    <div class="container">
+        <div class="watch-grid">
+            
+            <div class="watch-card">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80" alt="Men's 1">
+                <h3>Vanguard Steel</h3>
+                <p class="price">$4,200</p>
+                <button class="buy-btn cart-btn" onclick="addToCart('Vanguard Steel', 4200)">Add to Cart</button>
+                <button class="buy-btn">View Details</button>
+            </div>
+            
+            <div class="watch-card">
+                <img src="https://cdn-s3.touchofmodern.com/products/001/589/560/74441f879c4a30454d38f1a7ea562796_large.jpg?1565740420" alt="Men's 2">
+                <h3>Midnight Chrono</h3>
+                <p class="price">$6,800</p>
+                <button class="buy-btn cart-btn" onclick="addToCart('Midnight Chrono', 6800)">Add to Cart</button>
+                <button class="buy-btn">View Details</button>
+            </div>
+
+            <div class="watch-card">
+                <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=800&q=80" alt="Men's 3">
+                <h3>Ocean Diver</h3>
+                <p class="price">$3,500</p>
+                <button class="buy-btn cart-btn" onclick="addToCart('Ocean Diver', 3500)">Add to Cart</button>
+                <button class="buy-btn">View Details</button>
+            </div>
+
+            <div class="watch-card">
+                <img src="https://images.unsplash.com/photo-1548171915-e79a380a2a4b?auto=format&fit=crop&w=800&q=80" alt="Men's 4">
+                <h3>Aviator Silver</h3>
+                <p class="price">$5,100</p>
+                <button class="buy-btn cart-btn" onclick="addToCart('Aviator Silver', 5100)">Add to Cart</button>
+                <button class="buy-btn">View Details</button>
+            </div>
+
+            <div class="watch-card">
+                <img src="https://cdn.shopify.com/s/files/1/0278/9723/3501/files/Victorinox-Inox-Carbon-Mechanical-2_d658cc18-c419-4998-be7a-5495bd29c006_2048x2048.jpg?v=1716392654" alt="Men's 5">
+                <h3>Stealth Carbon</h3>
+                <p class="price">$12,000</p>
+                <button class="buy-btn cart-btn" onclick="addToCart('Stealth Carbon', 12000)">Add to Cart</button>
+                <button class="buy-btn">View Details</button>
+            </div>
+
+            <div class="watch-card">
+                <img src="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?auto=format&fit=crop&w=800&q=80" alt="Men's 6">
+                <h3>Heritage Gold</h3>
+                <p class="price">$15,900</p>
+                <button class="buy-btn cart-btn" onclick="addToCart('Heritage Gold', 15900)">Add to Cart</button>
+                <button class="buy-btn">View Details</button>
+            </div>
+
+            <div class="watch-card">
+                <img src="https://images.unsplash.com/photo-1495856458515-0637185db551?auto=format&fit=crop&w=800&q=80" alt="Men's 7">
+                <h3>Executive Leather</h3>
+                <p class="price">$2,900</p>
+                <button class="buy-btn cart-btn" onclick="addToCart('Executive Leather', 2900)">Add to Cart</button>
+                <button class="buy-btn">View Details</button>
+            </div>
+
+            <div class="watch-card">
+                <img src="https://images.unsplash.com/photo-1526045431048-f857369baa09?auto=format&fit=crop&w=800&q=80" alt="Men's 8">
+                <h3>Classic Moonphase</h3>
+                <p class="price">$8,400</p>
+                <button class="buy-btn cart-btn" onclick="addToCart('Classic Moonphase', 8400)">Add to Cart</button>
+                <button class="buy-btn">View Details</button>
+            </div>
+
+            <div class="watch-card">
+                <img src="https://www.watchspecialists.com/app/uploads/2024/11/seiko-SSC939P1-prospex-speedtimer-grand-touring-watch-artistic3.jpg" alt="Men's 9">
+                <h3>Grand Tourer</h3>
+                <p class="price">$7,200</p>
+                <button class="buy-btn cart-btn" onclick="addToCart('Grand Tourer', 7200)">Add to Cart</button>
+                <button class="buy-btn">View Details</button>
+            </div>
+
+            <div class="watch-card">
+                <img src="https://www.ramp.space/assets/uploads/crops/standard.2a62f423.sinn_156.1_quer_srgb_web.jpg" alt="Men's 10">
+                <h3>The Specialist</h3>
+                <p class="price">$11,500</p>
+                <button class="buy-btn cart-btn" onclick="addToCart('The Specialist', 11500)">Add to Cart</button>
+                <button class="buy-btn">View Details</button>
+            </div>
+
+            <div class="watch-card">
+                <img src="https://monochrome-watches.com/wp-content/uploads/2025/03/2025-Chopard-Alpine-Eagle-41-XP-CS-Platinum-3.jpg" alt="Men's 11">
+                <h3>Alpine White</h3>
+                <p class="price">$4,800</p>
+                <button class="buy-btn cart-btn" onclick="addToCart('Alpine White', 4800)">Add to Cart</button>
+                <button class="buy-btn">View Details</button>
+            </div>
+
+            <div class="watch-card">
+                <img src="https://images.unsplash.com/photo-1585123334904-845d60e97b29?auto=format&fit=crop&w=800&q=80" alt="Men's 12">
+                <h3>Deep Sea Blue</h3>
+                <p class="price">$6,300</p>
+                <button class="buy-btn cart-btn" onclick="addToCart('Deep Sea Blue', 6300)">Add to Cart</button>
+                <button class="buy-btn">View Details</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let count = 0;
+        function addToCart(name, price) {
+            count++;
+            document.getElementById('cart-count').innerText = count;
+            alert("Added " + name + " to your cart.");
+        }
+    </script>
+</body>
+</html>
